@@ -29,7 +29,7 @@ const pocketVariants = {
   hover: { rotateX: -16, y: 2 },
 };
 
-export default function FolderPocket({ project }) {
+export default function FolderPocket({ project, onSelect }) {
   const { title, subtitle, ctaLabel, docs = [] } = project;
 
   return (
@@ -37,6 +37,7 @@ export default function FolderPocket({ project }) {
       initial="rest"
       whileHover="hover"
       className="group w-full cursor-pointer select-none"
+      onClick={onSelect}
     >
       {/* FOLDER STAGE (perspective enables the 3D pocket hinge) */}
       <div className="relative w-full pt-12 [perspective:1000px]">

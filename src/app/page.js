@@ -1,18 +1,25 @@
 "use client";
 import ExperienceTimeline from "@/components/home/ExperienceTimeline";
+import ProjectDetail from "@/components/home/ProjectDetail";
 import ScrollFlipImage from "@/components/home/ScrollFlipImage";
 import FolderPocket from "@/components/ui/FolderPocket";
 import RollingIcon from "@/components/ui/RollingIcon";
 import RollingTextButton from "@/components/ui/RollingTextButton";
 import { FOLDER_PROJECTS } from "@/data/projectsList";
 import { TECH_STACK } from "@/data/techStack";
-import { Bot, LucideEllipsis } from "lucide-react";
+import { Bot, LucideEllipsis, X } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
 
 // D:\CODES\my-portfolio\src\assets\walk.json
 
 export default function Home() {
   const STEP_OFFSETS = ["md:mt-0", "md:mt-16", "md:mt-32"];
+  const [selectedProject, setSelectedProject] = useState(null);
+  const handleSelectedProject = (project) => {
+    setSelectedProject(project);
+  };
+
   return (
     <div className="">
       <ScrollFlipImage>
@@ -202,7 +209,7 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="px-8 sm:px-20 py-20 min-h-screen">
+      <section className="px-8 sm:px-20 py-20 ">
         <div className="flex justify-between items-center">
           <div>
             <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200">
@@ -226,10 +233,31 @@ export default function Home() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {FOLDER_PROJECTS.map((project) => (
-            <FolderPocket key={project.slug} project={project} />
+            <FolderPocket
+              key={project.slug}
+              project={project}
+              onSelect={() => handleSelectedProject(project)}
+            />
           ))}
         </div>
       </section>
+
+      {/* project Detail  */}
+      {selectedProject ? (
+        <div className="px-8 sm:px-20 py-20 min-h-screen">
+          <div className="flex justify-between items-center">
+            <h6 className="text-2xl font-semibold">Project Details</h6>
+            <span className="bg-zinc-300 p-3 rounded-2xl hover:text-white hover:bg-zinc-800 transition-all duration-200 ease-in-out cursor-pointer group" onClick={()=>{
+              setSelectedProject(null)
+            }}>
+              <X className="transition-transform duration-200 ease-in-out group-hover:rotate-180 group-hover:scale-110" />
+            </span>
+          </div>
+          <ProjectDetail project={selectedProject} />
+        </div>
+      ) : (
+        <p>nothing</p>
+      )}
       {/* EXPERIENCE */}
       <section className="px-8 sm:px-20 py-20 min-h-screen">
         <div className="flex justify-between items-center">
