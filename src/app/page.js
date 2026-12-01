@@ -3,13 +3,16 @@ import ExperienceTimeline from "@/components/home/ExperienceTimeline";
 import ProjectDetail from "@/components/home/ProjectDetail";
 import ScrollFlipImage from "@/components/home/ScrollFlipImage";
 import FolderPocket from "@/components/ui/FolderPocket";
+import ContactForm from "@/components/ui/Form";
 import RollingIcon from "@/components/ui/RollingIcon";
 import RollingTextButton from "@/components/ui/RollingTextButton";
 import { FOLDER_PROJECTS } from "@/data/projectsList";
 import { TECH_STACK } from "@/data/techStack";
+import { AnimatePresence, motion } from "framer-motion";
 import { Bot, LucideEllipsis, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+
 
 // D:\CODES\my-portfolio\src\assets\walk.json
 
@@ -210,7 +213,7 @@ export default function Home() {
         </div>
       </section>
       <section className="px-8 sm:px-20 py-20 ">
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between items-center" id="projects">
           <div>
             <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200">
               04 / Selected Work
@@ -243,21 +246,41 @@ export default function Home() {
       </section>
 
       {/* project Detail  */}
-      {selectedProject ? (
-        <div className="px-8 sm:px-20 py-20 min-h-screen">
-          <div className="flex justify-between items-center">
-            <h6 className="text-2xl font-semibold">Project Details</h6>
-            <span className="bg-zinc-300 p-3 rounded-2xl hover:text-white hover:bg-zinc-800 transition-all duration-200 ease-in-out cursor-pointer group" onClick={()=>{
-              setSelectedProject(null)
-            }}>
-              <X className="transition-transform duration-200 ease-in-out group-hover:rotate-180 group-hover:scale-110" />
-            </span>
-          </div>
-          <ProjectDetail project={selectedProject} />
-        </div>
-      ) : (
-        <p>nothing</p>
-      )}
+      {/* Project Detail Overlay Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-50 overflow-y-auto bg-stone-100/95 dark:bg-zinc-950/95 backdrop-blur-md px-6 sm:px-16 py-10"
+          >
+            <div className="max-w-6xl mx-auto">
+              {/* Top Bar matching reference ("Project details" + square X button) */}
+              <div className="flex justify-between items-center pb-6">
+                <span className="text-sm font-medium opacity-70">
+                  Project details
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Close project details"
+                  className="p-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white/70 dark:bg-zinc-900 hover:bg-zinc-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-200 cursor-pointer group"
+                >
+                  <X className="w-4 h-4 transition-transform duration-200 group-hover:rotate-90" />
+                </button>
+              </div>
+
+              <ProjectDetail project={selectedProject} 
+                onClose={() => setSelectedProject(null)}
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+
       {/* EXPERIENCE */}
       <section className="px-8 sm:px-20 py-20 min-h-screen">
         <div className="flex justify-between items-center">
@@ -277,6 +300,10 @@ export default function Home() {
           <p>Current work. Back to the foundations.</p>
         </div>
         <ExperienceTimeline />
+      </section>
+
+      <section id="contact" className="px-8 sm:px-20 py-24">
+        <ContactForm/>
       </section>
     </div>
   );

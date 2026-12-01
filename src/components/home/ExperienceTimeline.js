@@ -1,4 +1,5 @@
 "use client";
+import { motion } from "framer-motion";
 
 const EXPERIENCE = [
   {
@@ -43,56 +44,96 @@ const EXPERIENCE = [
     desc: "GPA 6.5",
   },
 ];
+
 export default function ExperienceTimeline() {
   return (
     <div className="relative mt-10">
-      {/* 1. DESKTOP HORIZONTAL WAVE (hidden on mobile) */}
+      {/* 1. DESKTOP HORIZONTAL WAVE */}
       <svg
         viewBox="0 0 1000 100"
         preserveAspectRatio="none"
         className="hidden md:block absolute top-0 left-0 w-full h-[100px] pointer-events-none z-0"
       >
+        {/* Faint background track */}
         <path
           d="M 20 14 
-       C 160 14, 170 90, 250 78 
-       C 330 78, 360 14, 450 14 
-       C 540 14, 570 90, 650 80 
-       C 730 78, 760 14, 830 10"
+             C 160 14, 170 90, 250 78 
+             C 330 78, 360 14, 450 14 
+             C 540 14, 570 90, 650 80 
+             C 730 78, 760 14, 820 14"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
           vectorEffect="non-scaling-stroke"
-          className="text-zinc-400 dark:text-zinc-600"
+          className="text-zinc-200 dark:text-zinc-800"
+        />
+
+        {/* Self-drawing animated line (triggers reliably as soon as section is visible) */}
+        <motion.path
+          d="M 20 14 
+             C 160 14, 170 90, 250 78 
+             C 330 78, 360 14, 450 14 
+             C 540 14, 570 90, 650 80 
+             C 730 78, 760 14, 820 14"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          vectorEffect="non-scaling-stroke"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 1.5, ease: "easeInOut" }}
+          className="text-zinc-900 dark:text-zinc-100"
         />
       </svg>
 
-      {/* 2. MOBILE VERTICAL WAVE (hidden on desktop) */}
+      {/* 2. MOBILE VERTICAL WAVE */}
       <svg
         viewBox="0 0 40 600"
         preserveAspectRatio="none"
-        className="block md:hidden absolute top-3 bottom-12 left-0 w-7 h-[calc(100%-3rem)] pointer-events-none z-0"
+        className="block md:hidden absolute top-3 bottom-24 left-0 w-7 h-[calc(100%-6.5rem)] pointer-events-none z-0"
       >
         <path
           d="M 20 0 
-       C 34 75, 6 150, 20 225 
-       C 34 300, 6 375, 20 450 
-       C 34 525, 10 570, 20 600"
+             C 32 75, 8 150, 20 225 
+             C 32 300, 8 375, 20 450 
+             C 32 525, 8 565, 20 600"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
           vectorEffect="non-scaling-stroke"
-          className="text-zinc-400 dark:text-zinc-600"
+          className="text-zinc-200 dark:text-zinc-800"
+        />
+
+        <motion.path
+          d="M 20 0 
+             C 32 75, 8 150, 20 225 
+             C 32 300, 8 375, 20 450 
+             C 32 525, 8 565, 20 600"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          vectorEffect="non-scaling-stroke"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 1.6, ease: "easeInOut" }}
+          className="text-zinc-900 dark:text-zinc-100"
         />
       </svg>
+
       {/* 5 Columns on Desktop, 1 Column on Mobile */}
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-6 ">
+      <div className="relative z-10 grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-6">
         {EXPERIENCE.map((item, idx) => {
-          // Even indexes (0, 2, 4) are HIGH; Odd indexes (1, 3) are LOW
           const isLow = idx % 2 !== 0;
 
           return (
-            <div
+            <motion.div
               key={item.title}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: idx * 0.12 }}
               className={`flex md:flex-col gap-5 md:gap-6 ${
                 isLow ? "md:mt-16" : "md:mt-0"
               }`}
@@ -116,7 +157,6 @@ export default function ExperienceTimeline() {
 
               {/* THE TEXT CONTENT */}
               <div className="space-y-2 mt-2">
-                {/* Badge + Date row */}
                 <div className="flex flex-wrap items-center gap-2">
                   {item.badge && (
                     <span className="px-2.5 py-0.5 rounded bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs font-medium">
@@ -141,7 +181,7 @@ export default function ExperienceTimeline() {
                   {item.desc}
                 </p>
               </div>
-            </div>
+            </motion.div>
           );
         })}
       </div>
