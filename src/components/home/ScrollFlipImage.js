@@ -51,7 +51,7 @@ export default function ScrollFlipImage({ children }) {
           <div className="absolute inset-0 rounded-2xl overflow-hidden shadow-2xl [backface-visibility:hidden]">
             {!showThirdFace ? (
               <Image
-                src="/images/Dummy.png"
+                src="/images/cat.jpeg"
                 fill
                 className="object-cover"
                 alt="Arham picture"
