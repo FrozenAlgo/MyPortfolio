@@ -1,3 +1,5 @@
+import { SITE_INFO } from "@/data/info";
+
 export default function Footer() {
   return (
     <footer className="px-8 sm:px-20 py-16 border-t border-zinc-200 dark:border-zinc-800">
@@ -12,8 +14,8 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col sm:items-end gap-2 text-sm">
-          <a href="mailto:YOUR_EMAIL@gmail.com" className="hover:underline">
-            YOUR_EMAIL@gmail.com
+          <a href={`mailto:${SITE_INFO.contact.email}`} className="hover:underline">
+            {SITE_INFO.contact.email}
           </a>
           <a
             href="https://github.com/FrozenAlgo"

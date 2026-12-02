@@ -8,8 +8,8 @@ import {
   Check,
   Copy,
 } from "lucide-react";
+import { SITE_INFO } from "@/data/info";
 
-const YOUR_EMAIL = "your.email@gmail.com"; // Replace with your real email
 
 const LinkedinIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -62,7 +62,7 @@ export default function ContactForm() {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(YOUR_EMAIL);
+      await navigator.clipboard.writeText(SITE_INFO.contact.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
@@ -85,7 +85,7 @@ export default function ContactForm() {
       }`
     );
 
-    window.location.href = `mailto:${YOUR_EMAIL}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${SITE_INFO.contact.email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -125,10 +125,10 @@ export default function ContactForm() {
         {/* Direct Email + One-Click Copy Button */}
         <div className="flex flex-wrap items-center gap-3 pt-2">
         <a
-            href={`mailto:${YOUR_EMAIL}`}
+            href={`mailto:${SITE_INFO.contact.email}`}
             className="inline-flex items-center gap-1.5 text-base sm:text-lg font-semibold hover:opacity-75 transition-opacity"
         >
-            <span>{YOUR_EMAIL}</span>
+            <span>{SITE_INFO.contact.email}</span>
             <ArrowUpRight className="w-4 h-4" />
         </a>
 

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
+import { SITE_INFO } from "@/data/info";
 
 const PRIMARY_LINKS = [
   { label: "Projects", href: "/#projects" },
@@ -18,7 +19,6 @@ const SECONDARY_LINKS = [
   { label: "World of Arham", href: "/#playground" },
 ];
 
-const EMAIL = "your.email@gmail.com";
 
 const SOCIALS = [
   {
@@ -55,13 +55,86 @@ const SOCIALS = [
   },
 ];
 
+// Deterministic tilt angles per index so characters tumble naturally
+const TILTS = [-14, 11, -8, 16, -12, 9, -18, 13, -6, 15];
+
+function FallingText({ text, isFalling, baseDelay = 0, fallDistance = 260, className = "" }) {
+  return (
+    <span className={`inline-flex flex-wrap ${className}`}>
+      {text.split("").map((char, idx) => {
+        const tilt = TILTS[(idx + text.length) % TILTS.length];
+        const dropY = fallDistance + ((idx * 29) % 90);
+        const driftX = ((idx % 2 === 0 ? 1 : -1) * ((idx * 11) % 24));
+
+        return (
+          <motion.span
+            key={`${char}-${idx}`}
+            aria-hidden={char === " " ? true : undefined}
+            animate={
+              isFalling
+                ? {
+                    y: dropY,
+                    x: driftX,
+                    rotate: tilt,
+                    opacity: 0,
+                  }
+                : {
+                    y: 0,
+                    x: 0,
+                    rotate: 0,
+                    opacity: 1,
+                  }
+            }
+            transition={
+              isFalling
+                ? {
+                    duration: 0.48,
+                    delay: baseDelay + idx * 0.018,
+                    ease: [0.55, 0.05, 0.85, 0.35], // gravity acceleration
+                  }
+                : {
+                    type: "spring",
+                    stiffness: 340,
+                    damping: 26,
+                    delay: idx * 0.012,
+                  }
+            }
+            className="inline-block whitespace-pre"
+          >
+            {char}
+          </motion.span>
+        );
+      })}
+    </span>
+  );
+}
+
 export default function NavMenuDrawer({ isOpen, onClose }) {
-  // Close on Escape key & lock page scroll while open
+  const [isFalling, setIsFalling] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setIsFalling(false);
+    }
+  }, [isOpen]);
+
+  const triggerFallClose = (afterCloseAction) => {
+    if (isFalling) return;
+    setIsFalling(true);
+
+    setTimeout(() => {
+      onClose();
+      if (typeof afterCloseAction === "function") {
+        afterCloseAction();
+      }
+    }, 560);
+  };
+
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") triggerFallClose();
     };
 
     const prevOverflow = document.body.style.overflow;
@@ -72,41 +145,53 @@ export default function NavMenuDrawer({ isOpen, onClose }) {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, isFalling]);
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end">
+        <div className="fixed inset-0 z-50 flex justify-end overflow-hidden">
           {/* Dimmed Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            animate={{ opacity: isFalling ? 0 : 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            onClick={onClose}
+            transition={{ duration: isFalling ? 0.45 : 0.25 }}
+            onClick={() => triggerFallClose()}
             className="fixed inset-0 bg-black/55 backdrop-blur-[2px]"
           />
 
           {/* Slide-In Right Panel */}
           <motion.aside
             initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 320, damping: 32 }}
+            animate={
+              isFalling
+                ? { x: 0, opacity: 0.92 }
+                : { x: 0, opacity: 1 }
+            }
+            exit={{ x: "100%", opacity: 0 }}
+            transition={
+              isFalling
+                ? { delay: 0.35, duration: 0.25, ease: "easeIn" }
+                : { type: "spring", stiffness: 320, damping: 32 }
+            }
             aria-label="Navigation menu"
-            className="relative z-10 flex h-full w-full max-w-xl flex-col justify-between rounded-none sm:rounded-l-[2rem] bg-white dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 px-8 py-8 sm:px-14 sm:py-10 shadow-2xl"
+            className="relative z-10 flex h-full w-full max-w-xl flex-col justify-between overflow-hidden rounded-none sm:rounded-l-[2rem] bg-white dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 px-8 py-8 sm:px-14 sm:py-10 shadow-2xl"
           >
             {/* Top Bar: close label + circular X button */}
             <div className="flex items-center justify-end gap-3">
               <button
                 type="button"
-                onClick={onClose}
+                onClick={() => triggerFallClose()}
                 className="inline-flex items-center gap-3 cursor-pointer group"
               >
-                <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300 group-hover:text-zinc-950 dark:group-hover:text-white transition-colors">
-                  close
-                </span>
+                <FallingText
+                  text="close"
+                  isFalling={isFalling}
+                  baseDelay={0}
+                  fallDistance={320}
+                  className="text-sm font-medium text-zinc-700 dark:text-zinc-300 group-hover:text-zinc-950 dark:group-hover:text-white transition-colors"
+                />
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 transition-transform duration-200 group-hover:scale-105 group-hover:rotate-90">
                   <X className="h-4 w-4" />
                 </span>
@@ -125,10 +210,20 @@ export default function NavMenuDrawer({ isOpen, onClose }) {
                   >
                     <Link
                       href={item.href}
-                      onClick={onClose}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        triggerFallClose(() => {
+                          window.location.assign(item.href);
+                        });
+                      }}
                       className="text-4xl sm:text-6xl font-medium tracking-tight text-zinc-950 dark:text-zinc-50 hover:opacity-65 transition-opacity block leading-[1.15]"
                     >
-                      {item.label}
+                      <FallingText
+                        text={item.label}
+                        isFalling={isFalling}
+                        baseDelay={0.04 + idx * 0.05}
+                        fallDistance={240}
+                      />
                     </Link>
                   </motion.div>
                 ))}
@@ -141,14 +236,24 @@ export default function NavMenuDrawer({ isOpen, onClose }) {
                 transition={{ delay: 0.24, duration: 0.3 }}
                 className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400"
               >
-                {SECONDARY_LINKS.map((item) => (
+                {SECONDARY_LINKS.map((item, idx) => (
                   <Link
                     key={item.label}
                     href={item.href}
-                    onClick={onClose}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      triggerFallClose(() => {
+                        window.location.assign(item.href);
+                      });
+                    }}
                     className="hover:text-zinc-950 dark:hover:text-white transition-colors"
                   >
-                    {item.label}
+                    <FallingText
+                      text={item.label}
+                      isFalling={isFalling}
+                      baseDelay={0.1 + idx * 0.03}
+                      fallDistance={170}
+                    />
                   </Link>
                 ))}
               </motion.div>
@@ -157,26 +262,37 @@ export default function NavMenuDrawer({ isOpen, onClose }) {
             {/* Bottom Row: Email on Left + Round Social Icons on Right */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4">
               <a
-                href={`mailto:${EMAIL}`}
+                href={`mailto:${SITE_INFO.contact.email}`}
                 className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 hover:underline"
               >
-                {EMAIL}
+                <FallingText
+                  text={SITE_INFO.contact.email}
+                  isFalling={isFalling}
+                  baseDelay={0.14}
+                  fallDistance={110}
+                />
               </a>
 
               <div className="flex items-center gap-2.5">
-                {SOCIALS.map((social) => {
+                {SOCIALS.map((social, idx) => {
                   const Icon = social.icon;
                   return (
-                    <a
+                    <motion.a
                       key={social.name}
                       href={social.href}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={social.name}
+                      animate={
+                        isFalling
+                          ? { y: 90 + idx * 12, rotate: TILTS[idx], opacity: 0 }
+                          : { y: 0, rotate: 0, opacity: 1 }
+                      }
+                      transition={{ duration: 0.4, delay: 0.14 + idx * 0.03 }}
                       className="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:scale-105 transition-transform"
                     >
                       <Icon className="h-4 w-4" />
-                    </a>
+                    </motion.a>
                   );
                 })}
               </div>
