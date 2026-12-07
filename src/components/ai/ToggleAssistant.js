@@ -6,7 +6,7 @@ import RollingIcon from "../ui/RollingIcon";
 import AiAssistant from "./AiAssistant";
 
 export default function ToggleAssistant() {
-    const [showAssistant, setShowAssistant] = useState(true);
+    const [showAssistant, setShowAssistant] = useState(false);
     return (
         <>
             <AnimatePresence>
