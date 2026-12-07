@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp, X } from "lucide-react";
 import RollingIcon from "../ui/RollingIcon";
+import { siteStatus } from "@/data/info";
 
 export default function AiAssistant({ onClose }) {
     return (
@@ -77,7 +78,13 @@ export default function AiAssistant({ onClose }) {
                     Arham's work.
                 </div>
                 <form className="mt-auto pb-5 px-5 relative">
-                    <textarea type="text" className="w-full border border-zinc-300 dark:border-zinc-700 focus:outline-zinc-400 dark:focus:outline-zinc-500 px-2 py-3 rounded-2xl" />
+                    <textarea type="text" className="w-full border border-zinc-300 dark:border-zinc-700 focus:outline-zinc-400 dark:focus:outline-zinc-500 px-2 py-3 rounded-2xl placeholder:text-sm"
+                        disabled={siteStatus.isUnderConstruction}
+                        placeholder={
+                            siteStatus.isUnderConstruction
+                                ? "AI Assistant is currently under construction..."
+                                : "Ask me anything..."
+                        } />
                     <RollingIcon
                         type="submit"
                         aria-label="Back to top"

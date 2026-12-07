@@ -60,7 +60,7 @@ export default function Home() {
         {/* SECTION 2: Intro top, flipped card center, CTA bottom on mobile */}
         <section className="min-h-screen flex flex-col md:flex-row items-start md:items-center justify-between px-6 sm:px-16 py-24 md:py-0">
           <div className="max-w-sm">
-            <h2 className="font-sanscode text-base sm:text-xl uppercase tracking-widest opacity-60 my-3 sm:my-4 flex justify-between items-center border-b border-b-gray-200 dark:border-zinc-800">
+            <h2 className="font-sanscode text-base sm:text-xl uppercase tracking-widest opacity-60 my-3 sm:my-4 flex justify-between items-center border-b border-b-gray-200 dark:border-zinc-700">
               01 / Introduction
               <Image
                 src="/OrangeCatPeeping-ezgif.com-crop.gif"
@@ -107,7 +107,7 @@ export default function Home() {
           <div className="w-full md:w-1/2 space-y-5">
             {/* Top block shifts right on mobile to sit beside the diagonal top-left card */}
             <div className="w-[62%] sm:w-[68%] md:w-full ml-auto text-right md:text-left space-y-3">
-              <h4 className="font-sanscode text-sm sm:text-xl uppercase tracking-widest opacity-60 flex justify-end md:justify-between items-center gap-2 border-b border-b-gray-200 dark:border-zinc-800 pb-1">
+              <h4 className="font-sanscode text-sm sm:text-xl uppercase tracking-widest opacity-60 flex justify-end md:justify-between items-center gap-2 border-b border-b-gray-200 dark:border-zinc-700 pb-1">
                 <span>02 / What I Do</span>
                 <Image
                   src="/OrangeCatPeeping-ezgif.com-crop.gif"
@@ -153,8 +153,8 @@ export default function Home() {
       </ScrollFlipImage>
       <section className="min-h-screen   px-8 sm:px-20">
         <div className="flex flex-col md:flex-row justify-between items-center">
-          <div>
-            <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200">
+          <div className="w-full">
+            <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200 dark:border-zinc-700">
               03 / How I Do It
               <Image
                 src="/OrangeCatPeeping-ezgif.com-crop.gif"
@@ -198,7 +198,7 @@ export default function Home() {
                 {category.skills.map((skill) => (
                   <span
                     key={skill.name}
-                    className={`px-5 py-3 md:py-6 rounded-md text-sm cursor-zoom-in transition-colors font-sanscode ${skill.highlighted
+                    className={`px-5 py-3 md:py-4 rounded-md text-sm cursor-zoom-in transition-colors font-sanscode ${skill.highlighted
                       ? "bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
                       : "bg-zinc-100 hover:bg-zinc-900 hover:text-white dark:bg-zinc-800 dark:hover:bg-zinc-100 dark:hover:text-zinc-900"
                       }`}
@@ -214,7 +214,7 @@ export default function Home() {
       <section className="px-8 sm:px-20 py-20 ">
         <div className="flex flex-col md:flex-row justify-between items-center" id="projects">
           <div>
-            <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200">
+            <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200 dark:border-zinc-700">
               04 / Selected Work
               <Image
                 src="/OrangeCatPeeping-ezgif.com-crop.gif"
@@ -284,7 +284,7 @@ export default function Home() {
       <section className="px-8 sm:px-20 py-20 min-h-screen">
         <div className="flex justify-between items-center">
           <div>
-            <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200">
+            <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200 dark:border-zinc-700">
               05 / When did i do it
               <Image
                 src="/OrangeCatPeeping-ezgif.com-crop.gif"

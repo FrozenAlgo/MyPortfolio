@@ -101,7 +101,7 @@ export default function ContactForm() {
       >
         {/* Matching your portfolio's numbered section header */}
         <div className="max-w-xs">
-          <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 mb-4 flex justify-between items-center border-b border-b-gray-200 dark:border-zinc-800">
+          <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 mb-4 flex justify-between items-center border-b border-b-gray-200 dark:border-zinc-700">
             06 / Contact
             <Image
               src="/OrangeCatPeeping-ezgif.com-crop.gif"

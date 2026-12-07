@@ -1,3 +1,7 @@
+export const siteStatus = {
+  isUnderConstruction: true, // Flip to false when your new features are ready
+  message: "Building v2 — new AI features dropping soon",
+};
 export const SITE_INFO = {
   name: "Muhammad Arham Rehan",
   shortName: "Arham",
