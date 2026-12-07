@@ -1,4 +1,5 @@
 "use client";
+// import ToggleAssistant from "@/components/ai/ToggleAssistant";
 import ExperienceTimeline from "@/components/home/ExperienceTimeline";
 import ProjectDetail from "@/components/home/ProjectDetail";
 import ScrollFlipImage from "@/components/home/ScrollFlipImage";
@@ -26,77 +27,72 @@ export default function Home() {
   return (
     <div className="">
       <ScrollFlipImage>
-        <section className="min-h-screen flex flex-col justify-between ">
-          <div className="flex pt-10 items-center justify-center mt-20">
-            <h1 className="flex flex-col items-center text-9xl sm:text-9xl font-bold uppercase tracking-wide leading-none select-none ">
+        {/* SECTION 1: Hero */}
+        <section className="min-h-screen flex flex-col justify-between">
+          <div className="flex pt-12 sm:pt-10 items-center justify-center mt-16 sm:mt-20 px-4 z-20">
+            <h1 className="flex flex-col items-center text-[clamp(2.6rem,11.5vw,8rem)] font-bold uppercase tracking-wide leading-none select-none">
               <span className="relative">
-                <span className="absolute -left-10 sm:-left-24 top-1/2 -translate-y-1/2 text-4xl sm:text-9xl font-medium drop-shadow-[2px_2px_0px_rgba(0,0,0,0.2)]">
+                <span className="absolute -left-6 sm:-left-16 lg:-left-24 top-1/2 -translate-y-1/2 text-[clamp(1.6rem,7vw,6rem)] font-medium drop-shadow-[2px_2px_0px_rgba(0,0,0,0.2)]">
                   &lt;
                 </span>
                 Software
               </span>
               <span className="relative">
                 Engineer
-                <span className="absolute -right-14 sm:-right-32 bottom-1 text-4xl sm:text-9xl font-medium drop-shadow-[2px_2px_0px_rgba(0,0,0,0.2)]">
+                <span className="absolute -right-9 sm:-right-24 lg:-right-32 bottom-0.5 sm:bottom-1 text-[clamp(1.6rem,7vw,6rem)] font-medium drop-shadow-[2px_2px_0px_rgba(0,0,0,0.2)]">
                   /&gt;
                 </span>
               </span>
             </h1>
           </div>
-          {/* <div className="flex justify-center -mt-10">
-            <Image
-              src="/images/Dummy.png"
-              className="w-[15%] h-3/12"
-              width={30}
-              height={30}
-              alt="arham picture "
-            />
-          </div> */}
-          <div className="flex justify-between text-2xl px-6 pb-6 font-sanscode">
-            <span className="font-bold text-5xl">@2026</span>
+
+          <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-2 text-sm sm:text-2xl px-6 pb-6 font-sanscode text-center sm:text-left">
+            <span className="font-bold text-3xl sm:text-5xl">@2026</span>
             <span>
               {"{{ "}
-              /AI & FULL-STACK DEVELOPMENT
-              <span className=" ms-1 h-2.5 border border-l-black animate-ping"></span>
+              /AI &amp; FULL-STACK DEVELOPMENT
+              <span className="ms-1 inline-block h-2.5 border-l-2 border-current animate-ping" />
               {" }}"}
             </span>
           </div>
         </section>
-        {/* SECTION 2: Next 100vh (Where the flipped card lands) */}
-        <section className="min-h-screen flex items-center justify-between px-8 sm:px-16">
+
+        {/* SECTION 2: Intro top, flipped card center, CTA bottom on mobile */}
+        <section className="min-h-screen flex flex-col md:flex-row items-start md:items-center justify-between px-6 sm:px-16 py-24 md:py-0">
           <div className="max-w-sm">
-            <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200">
+            <h2 className="font-sanscode text-base sm:text-xl uppercase tracking-widest opacity-60 my-3 sm:my-4 flex justify-between items-center border-b border-b-gray-200 dark:border-zinc-800">
               01 / Introduction
               <Image
                 src="/OrangeCatPeeping-ezgif.com-crop.gif"
                 width={40}
                 height={40}
-                // className="flex items-center w-10 h-10"
                 alt="cat peeping gif"
               />
             </h2>
-            <h4 className=" text-3xl tracking-wide font-bold">
-              Hi, I'm Muhammad Arham Rehan. <br /> Full-Stack Developer.
+            <h4 className="text-2xl sm:text-3xl tracking-wide font-bold">
+              Hi, I&apos;m Muhammad Arham Rehan. <br /> Full-Stack Developer.
             </h4>
-            <p className="my-4 text-lg font-light ">
-              Recent BSCS grad. I build full-stack products, ship client work,
-              and learn by making things that actually get used.
+            <p className="my-3 sm:my-4 text-sm sm:text-lg font-light">
+              Recent BSCS grad. I build full-stack products, ship client work, and
+              learn by making things that actually get used.
             </p>
-            <div className="">
-              <hr className="text-gray-300 my-4" />
-              <h6 className="font-semibold opacity-75 tracking-tight text-sm">
+            <div>
+              <hr className="border-gray-300 dark:border-zinc-800 my-3 sm:my-4" />
+              <h6 className="font-semibold opacity-75 tracking-tight text-xs sm:text-sm">
                 Currently at :
               </h6>
-              <p className="font-bold text-xl my-2">
+              <p className="font-bold text-lg sm:text-xl my-1 sm:my-2">
                 OFFSCRIPT Marketing Agency
               </p>
-              <p className="font-semibold">Co-Founder </p>
-              <p>Islamabad , Pakistan</p>
+              <p className="font-semibold text-sm sm:text-base">Co-Founder</p>
+              <p className="text-sm sm:text-base">Islamabad, Pakistan</p>
             </div>
           </div>
-          <div className="max-w-sm text-right">
-            <p className="text-sm opacity-75 my-4">
-              Scroll down if you're curious. Or don't. I'm not your manager.
+
+          <div className="w-full md:max-w-sm text-left md:text-right mt-auto md:mt-0">
+            <p className="text-xs sm:text-sm opacity-75 my-3 sm:my-4">
+              Scroll down if you&apos;re curious. Or don&apos;t. I&apos;m not your
+              manager.
             </p>
             <RollingTextButton
               icon="ArrowDown"
@@ -105,54 +101,58 @@ export default function Home() {
             />
           </div>
         </section>
-        {/* SECTION 3: Third 100vh (Card slides LEFT, content sits on the RIGHT) */}
-        <section className="min-h-screen flex items-center justify-end px-8 sm:px-20">
-          <div className="w-full md:w-1/2 space-y-4">
-            <h4 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200 me-8">
-              02 / What I Do
-              <Image
-                src="/OrangeCatPeeping-ezgif.com-crop.gif"
-                width={40}
-                height={40}
-                // className="flex items-center w-10 h-10"
-                alt="cat peeping gif"
-              />
-            </h4>
 
-            <h2 className="text-3xl sm:text-5xl font-bold">
-              {/* Turning ideas into interactive products. */}I ship websites
-              and break things until they work.
-            </h2>
-            <h4 className="font-semibold opacity-85">
-              {/* I ship websites, internal tools, and personal systems. */}
-              Mostly client work + random experiments that somehow become real
-              projects.
-            </h4>
-            <ul className="text-sm sm:text-base opacity-80 leading-relaxed">
-              Most of my recent work lives in two places:
-              <li className="list-disc list-inside">
-                Client websites through OFFSCRIPT (Next.js + Tailwind) and some
-                special ingredients
-              </li>
-              <li className="list-disc list-inside">
-                Real business systems with PHP + MySQL (yes, still relevant)
-              </li>
-              <li className="list-disc list-inside">
-                Whatever interactive stuff I feel like building that week
-              </li>
-            </ul>
-            <p className="text-sm sm:text-base opacity-80 leading-relaxed">
-              {/* I started with PHP + MySQL in a real business environment, then
-              moved into modern React/Next.js. Still learning AI tooling —
-              deliberately, not as a marketing claim. */}
-              Started in PHP, moved into React/Next.js, currently poking at AI
-              tooling without pretending I'm an expert. Honesty &gt; . &lt; .
-            </p>
+        {/* SECTION 3: Diagonal card top-left on mobile, staggered right-aligned editorial layout */}
+        <section className="min-h-screen flex items-center justify-end px-6 sm:px-20 py-20 md:py-0">
+          <div className="w-full md:w-1/2 space-y-5">
+            {/* Top block shifts right on mobile to sit beside the diagonal top-left card */}
+            <div className="w-[62%] sm:w-[68%] md:w-full ml-auto text-right md:text-left space-y-3">
+              <h4 className="font-sanscode text-sm sm:text-xl uppercase tracking-widest opacity-60 flex justify-end md:justify-between items-center gap-2 border-b border-b-gray-200 dark:border-zinc-800 pb-1">
+                <span>02 / What I Do</span>
+                <Image
+                  src="/OrangeCatPeeping-ezgif.com-crop.gif"
+                  width={36}
+                  height={36}
+                  alt="cat peeping gif"
+                />
+              </h4>
+
+              <h2 className="text-2xl sm:text-5xl font-bold leading-tight">
+                I ship websites and break things until they work.
+              </h2>
+            </div>
+
+            {/* Lower block expands cleanly below the card on mobile */}
+            <div className="w-[92%] md:w-full ml-auto space-y-3 pt-4 md:pt-0 border-l-2 border-zinc-300 dark:border-zinc-700 pl-4 md:border-l-0 md:pl-0">
+              <h4 className="font-semibold text-sm sm:text-base opacity-85">
+                Mostly client work + random experiments that somehow become real
+                projects.
+              </h4>
+              <ul className="text-xs sm:text-base opacity-80 leading-relaxed space-y-1">
+                <span className="block mb-1 font-medium">
+                  Most of my recent work lives in two places:
+                </span>
+                <li className="list-disc list-inside">
+                  Client websites through OFFSCRIPT (Next.js + Tailwind) and some
+                  special ingredients
+                </li>
+                <li className="list-disc list-inside">
+                  Real business systems with PHP + MySQL (yes, still relevant)
+                </li>
+                <li className="list-disc list-inside">
+                  Whatever interactive stuff I feel like building that week
+                </li>
+              </ul>
+              <p className="text-xs sm:text-base opacity-80 leading-relaxed">
+                Started in PHP, moved into React/Next.js, currently poking at AI
+                tooling without pretending I&apos;m an expert. Honesty &gt; . &lt; .
+              </p>
+            </div>
           </div>
         </section>
       </ScrollFlipImage>
       <section className="min-h-screen   px-8 sm:px-20">
-        <div className="flex justify-between items-center">
+        <div className="flex flex-col md:flex-row justify-between items-center">
           <div>
             <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200">
               03 / How I Do It
@@ -178,7 +178,7 @@ export default function Home() {
           {TECH_STACK.map((category, index) => (
             <div
               key={category.title}
-              // className={`border-t-2 border-t-black pt-4 ${STEP_OFFSETS[index] || ""}`}
+            // className={`border-t-2 border-t-black pt-4 ${STEP_OFFSETS[index] || ""}`}
             >
               <div
                 className={`relative border-b-2 border-b-black pt-4 ${STEP_OFFSETS[index] || ""}`}
@@ -198,11 +198,10 @@ export default function Home() {
                 {category.skills.map((skill) => (
                   <span
                     key={skill.name}
-                    className={`px-5 py-6 rounded-md text-sm cursor-zoom-in transition-colors font-sanscode ${
-                      skill.highlighted
-                        ? "bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
-                        : "bg-zinc-100 hover:bg-zinc-900 hover:text-white dark:bg-zinc-800 dark:hover:bg-zinc-100 dark:hover:text-zinc-900"
-                    }`}
+                    className={`px-5 py-3 md:py-6 rounded-md text-sm cursor-zoom-in transition-colors font-sanscode ${skill.highlighted
+                      ? "bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+                      : "bg-zinc-100 hover:bg-zinc-900 hover:text-white dark:bg-zinc-800 dark:hover:bg-zinc-100 dark:hover:text-zinc-900"
+                      }`}
                   >
                     {skill.name}
                   </span>
@@ -213,7 +212,7 @@ export default function Home() {
         </div>
       </section>
       <section className="px-8 sm:px-20 py-20 ">
-        <div className="flex justify-between items-center" id="projects">
+        <div className="flex flex-col md:flex-row justify-between items-center" id="projects">
           <div>
             <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200">
               04 / Selected Work
@@ -272,7 +271,7 @@ export default function Home() {
                 </button>
               </div>
 
-              <ProjectDetail project={selectedProject} 
+              <ProjectDetail project={selectedProject}
                 onClose={() => setSelectedProject(null)}
               />
             </div>
@@ -302,8 +301,10 @@ export default function Home() {
         <ExperienceTimeline />
       </section>
 
+
+
       <section id="contact" className="px-8 sm:px-20 py-24">
-        <ContactForm/>
+        <ContactForm />
       </section>
     </div>
   );

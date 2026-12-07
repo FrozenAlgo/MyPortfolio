@@ -7,7 +7,7 @@ export const SITE_INFO = {
   location: "Islamabad, Pakistan",
   year: "2026",
   availability:
-    "Whether it’s a full-time role or a freelance project, my inbox is open.",
+    "Whether it's a full-time role or a freelance project, my inbox is open.",
   currentWork: {
     org: "OFFSCRIPT Marketing Agency",
     title: "Co-Founder",
