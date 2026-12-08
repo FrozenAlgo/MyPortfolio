@@ -16,7 +16,7 @@ const SECONDARY_LINKS = [
   { label: "Skills", href: "/#skills" },
   { label: "Experience", href: "/#experience" },
   { label: "Freelance", href: "/#projects" },
-  { label: "World of Arham", href: "/#playground" },
+  // { label: "World of Arham", href: "/#playground" },
 ];
 
 

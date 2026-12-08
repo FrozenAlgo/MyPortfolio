@@ -9,6 +9,7 @@ import Footer from "@/components/layout/Footer";
 import ThemeProvider from "@/components/ThemeProvider";
 import BackToTop from "@/components/ui/BackToTop";
 import ToggleAssistant from "@/components/ai/ToggleAssistant";
+import ScrollWatcher from "@/components/ui/ScrollWatcher";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -45,6 +46,7 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-300 scroll-smooth antialiased relative">
         <ThemeProvider>
+          <ScrollWatcher />
           <Header />
           <main>{children}</main>
           {/* ai assistance and back to top  */}

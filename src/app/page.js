@@ -47,50 +47,67 @@ export default function Home() {
             </h1>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-2 text-sm sm:text-2xl px-6 pb-6 font-sanscode text-center sm:text-left">
-            <span className="font-bold text-3xl sm:text-5xl">@2026</span>
-            <span>
+          <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-2 text-sm sm:text-xl md:text-2xl px-6 pb-6 font-sanscode text-center sm:text-left" data-hide-scroll="60">
+            <span className="font-bold text-3xl lg:text-5xl">@2026</span>
+            <span className="me-12">
               {"{{ "}
-              FULL-STACK DEVELOPMENT &amp; GROWING IN AI
-              <span className="ms-1 inline-block h-2.5 border-l-2 border-current animate-ping" />
+              / NEXT.JS · FULL-STACK &amp; LEARNING AI
+              <span className="ms-1 inline-block h-4 border-l-2 border-current animate-ping" />
               {" }}"}
             </span>
           </div>
         </section>
 
-        {/* SECTION 2: Intro top, flipped card center, CTA bottom on mobile */}
-        <section className="min-h-screen flex flex-col md:flex-row items-start md:items-center justify-between px-6 sm:px-16 py-24 md:py-0">
-          <div className="max-w-sm">
-            <h2 className="font-sanscode text-base sm:text-xl uppercase tracking-widest opacity-60 my-3 sm:my-4 flex justify-between items-center border-b border-b-gray-200 dark:border-zinc-700">
-              01 / Introduction
-              <Image
-                src="/OrangeCatPeeping-ezgif.com-crop.gif"
-                width={40}
-                height={40}
-                alt="cat peeping gif"
-              />
-            </h2>
-            <h4 className="text-2xl sm:text-3xl tracking-wide font-bold">
-              Hi, I&apos;m Muhammad Arham Rehan. <br /> Full-Stack Developer.
-            </h4>
-            <p className="my-3 sm:my-4 text-sm sm:text-lg font-light">
-              Recent BSCS grad. I build full-stack products, ship client work, and
-              learn by making things that actually get used.
-            </p>
-            <div>
-              <hr className="border-gray-300 dark:border-zinc-800 my-3 sm:my-4" />
-              <h6 className="font-semibold opacity-75 tracking-tight text-xs sm:text-sm">
-                Currently at :
-              </h6>
-              <p className="font-bold text-lg sm:text-xl my-1 sm:my-2">
-                OFFSCRIPT Marketing Agency
+        {/* SECTION 2: Card LEFT + Header/Name RIGHT on <lg; original 3-column split on lg+ */}
+        <section
+          className="min-h-screen flex flex-col lg:flex-row items-start lg:items-center justify-between px-6 sm:px-16 py-24 lg:py-0"
+          id="about"
+        >
+          <div className="w-full lg:max-w-sm space-y-4">
+            {/* Top block sits on the RIGHT beside the top-left card on sm/md */}
+            {/* SECTION 2 top header block */}
+            <div className="w-[54%] sm:w-[64%] lg:w-full ml-auto text-right lg:text-left space-y-2">
+              <h2 className="font-sanscode text-xs sm:text-xl uppercase tracking-widest opacity-60 flex justify-end lg:justify-between items-center gap-1.5 border-b border-b-gray-200 dark:border-zinc-700 pb-1">
+                <span>01 / Introduction</span>
+                <Image
+                  src="/OrangeCatPeeping-ezgif.com-crop.gif"
+                  width={32}
+                  height={32}
+                  className="shrink-0"
+                  alt="cat peeping gif"
+                />
+              </h2>
+              <h4 className="text-lg sm:text-3xl tracking-wide font-bold leading-snug">
+                Hi, I&apos;m Muhammad Arham Rehan. <br /> Full-Stack Developer.
+              </h4>
+            </div>
+
+            {/* Bio & Currently at block sits cleanly below the card on sm/md */}
+            <div className="w-[92%] lg:w-full ml-auto pt-4 lg:pt-0 border-r-2 border-zinc-300 dark:border-zinc-700 pr-4 lg:border-r-0 lg:pr-0 text-right lg:text-left">
+              <p className="my-2 sm:my-4 text-xs sm:text-base lg:text-lg font-light">
+                Recent BSCS grad. I build full-stack products, ship client work, and
+                learn by making things that actually get used, did real internship
+                systems in Next.js and PHP/MySQL, and I&apos;m seriously moving into AI
+                through a full-time bootcamp - not as a side hobby, as the next chapter.
               </p>
-              <p className="font-semibold text-sm sm:text-base">Co-Founder</p>
-              <p className="text-sm sm:text-base">Islamabad, Pakistan</p>
+              <div>
+                <hr className="border-gray-300 dark:border-zinc-800 my-3 sm:my-4" />
+                <h6 className="font-semibold opacity-75 tracking-tight text-xs sm:text-sm">
+                  Currently at :
+                </h6>
+                <p className="font-bold text-base sm:text-xl my-1">OFFSCRIPT</p>
+                <p className="font-semibold text-xs sm:text-base">Co-Founder</p>
+                <p className="text-xs sm:text-base">
+                  Building the agency and shipping client websites (Next.js).
+                </p>
+                <p className="text-xs sm:text-base text-zinc-400">
+                  Islamabad, Pakistan
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="w-full md:max-w-sm text-left md:text-right mt-auto md:mt-0">
+          <div className="w-[92%] lg:w-full lg:max-w-sm ml-auto lg:ml-0 text-right mt-6 lg:mt-0">
             <p className="text-xs sm:text-sm opacity-75 my-3 sm:my-4">
               Scroll down if you&apos;re curious. Or don&apos;t. I&apos;m not your
               manager.
@@ -104,28 +121,29 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SECTION 3: Diagonal card top-left on mobile, staggered right-aligned editorial layout */}
-        <section className="min-h-screen flex items-center justify-end px-6 sm:px-20 py-20 md:py-0">
-          <div className="w-full md:w-1/2 space-y-5">
-            {/* Top block shifts right on mobile to sit beside the diagonal top-left card */}
-            <div className="w-[62%] sm:w-[68%] md:w-full ml-auto text-right md:text-left space-y-3">
-              <h4 className="font-sanscode text-sm sm:text-xl uppercase tracking-widest opacity-60 flex justify-end md:justify-between items-center gap-2 border-b border-b-gray-200 dark:border-zinc-700 pb-1">
+        {/* SECTION 3: Card RIGHT + Header/Title LEFT on <lg; original right-aligned layout on lg+ */}
+        <section className="min-h-screen flex items-center justify-start lg:justify-end px-6 sm:px-20 py-20 lg:py-0">
+          <div className="w-full lg:w-1/2 space-y-5">
+            {/* Top block sits on the LEFT beside the top-right card on sm/md */}
+            <div className="w-[54%] sm:w-[64%] lg:w-full mr-auto lg:mr-0 text-left space-y-3">
+              <h4 className="font-sanscode text-xs sm:text-xl uppercase tracking-widest opacity-60 flex justify-between items-center gap-1.5 border-b border-b-gray-200 dark:border-zinc-700 pb-1">
                 <span>02 / What I Do</span>
                 <Image
                   src="/OrangeCatPeeping-ezgif.com-crop.gif"
-                  width={36}
-                  height={36}
+                  width={32}
+                  height={32}
+                  className="shrink-0"
                   alt="cat peeping gif"
                 />
               </h4>
 
-              <h2 className="text-2xl sm:text-5xl font-bold leading-tight">
+              <h2 className="text-xl sm:text-5xl font-bold leading-tight">
                 I ship websites and break things until they work.
               </h2>
             </div>
 
-            {/* Lower block expands cleanly below the card on mobile */}
-            <div className="w-[92%] md:w-full ml-auto space-y-3 pt-4 md:pt-0 border-l-2 border-zinc-300 dark:border-zinc-700 pl-4 md:border-l-0 md:pl-0">
+            {/* Lower block expands cleanly below the card on sm/md */}
+            <div className="w-[92%] lg:w-full mr-auto lg:mr-0 space-y-3 pt-4 lg:pt-0 border-l-2 border-zinc-300 dark:border-zinc-700 pl-4 lg:border-l-0 lg:pl-0">
               <h4 className="font-semibold text-sm sm:text-base opacity-85">
                 Mostly client work + random experiments that somehow become real
                 projects.
@@ -153,7 +171,7 @@ export default function Home() {
           </div>
         </section>
       </ScrollFlipImage>
-      <section className="min-h-screen   px-8 sm:px-20">
+      <section className="min-h-screen   px-8 sm:px-20" id="skills">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="w-full">
             <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200 dark:border-zinc-700">
@@ -176,14 +194,14 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 my-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 my-6" >
           {TECH_STACK.map((category, index) => (
             <div
               key={category.title}
             // className={`border-t-2 border-t-black pt-4 ${STEP_OFFSETS[index] || ""}`}
             >
               <div
-                className={`relative border-b-2 border-b-black pt-4 ${STEP_OFFSETS[index] || ""}`}
+                className={`relative border-b-2 border-b-black/80 dark:border-b-white/20 pt-4 ${STEP_OFFSETS[index] || ""}`}
               >
                 <img
                   src="/walk.gif"
@@ -197,10 +215,10 @@ export default function Home() {
               <p className="text-sm opacity-60 mb-6">{category.subtitle}</p>
 
               <div className="flex flex-wrap gap-4">
-                {category.skills.map((skill) => (
+                {category.skills.map((skill, idx) => (
                   <span
-                    key={skill.name}
-                    className={`px-5 py-3 md:py-4 rounded-md text-sm cursor-zoom-in transition-colors font-sanscode ${skill.highlighted
+                    key={idx}
+                    className={`px-5 py-3 lg:py-4 rounded-md text-sm cursor-zoom-in transition-colors font-sanscode ${skill.highlighted
                       ? "bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
                       : "bg-zinc-100 hover:bg-zinc-900 hover:text-white dark:bg-zinc-800 dark:hover:bg-zinc-100 dark:hover:text-zinc-900"
                       }`}
@@ -213,7 +231,7 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section className="px-8 sm:px-20 py-20 ">
+      <section className="px-8 sm:px-20 py-20 min-h-screen">
         <div className="flex flex-col md:flex-row justify-between items-center" id="projects">
           <div>
             <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200 dark:border-zinc-700">
@@ -283,7 +301,7 @@ export default function Home() {
 
 
       {/* EXPERIENCE */}
-      <section className="px-8 sm:px-20 py-20 min-h-screen">
+      <section className="px-8 sm:px-20 py-20 min-h-screen" id="experience">
         <div className="flex justify-between items-center">
           <div>
             <h2 className="font-sanscode text-xl uppercase tracking-widest opacity-60 my-4 flex justify-between items-center border-b border-b-gray-200 dark:border-zinc-700">

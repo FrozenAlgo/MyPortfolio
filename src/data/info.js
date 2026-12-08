@@ -8,8 +8,8 @@ export const SITE_INFO = {
   name: "Muhammad Arham Rehan",
   shortName: "Arham",
   brandHandle: "FrozenAlgo",
-  role: "Full-Stack Developer",
-  tagline: "Building things on the internet. Sometimes they even work.",
+  role: "Full-Stack Developer · Learning AI",
+  tagline: "Shipping web products. Leveling up in AI.",
   location: "Islamabad, Pakistan",
   year: "2026",
   availability:
@@ -29,7 +29,7 @@ export const SITE_INFO = {
     {
       id: "linkedin",
       label: "LinkedIn",
-      href: "www.linkedin.com/in/arhamsheikh5661",
+      href: "https://www.linkedin.com/in/arhamsheikh5661",
       icon: LinkedinIcon,
     },
     {
