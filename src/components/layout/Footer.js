@@ -17,22 +17,19 @@ export default function Footer() {
           <a href={`mailto:${SITE_INFO.contact.email}`} className="hover:underline">
             {SITE_INFO.contact.email}
           </a>
-          <a
-            href="https://github.com/FrozenAlgo"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline"
-          >
-            GitHub
-          </a>
-          <a
-            href="https://linkedin.com/in/YOUR_LINKEDIN"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline"
-          >
-            LinkedIn
-          </a>
+          {SITE_INFO.socials.map((social, idx) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+              key={idx}
+            >
+              {social.label}
+            </a>
+
+          ))}
+
         </div>
       </div>
 

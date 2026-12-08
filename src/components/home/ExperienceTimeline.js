@@ -1,41 +1,8 @@
 "use client";
+import { EXPERIENCE } from "@/data/data";
 import { motion } from "framer-motion";
 
-const EXPERIENCE = [
-  {
-    badge: "Current",
-    date: "2025 – Present",
-    title: "Co-Founder",
-    org: "OFFSCRIPT",
-    location: "Islamabad",
-    desc: "Building client websites and learning the messy side of running a small agency.",
-    isCurrent: true,
-  },
-  {
-    badge: "Client work",
-    date: "2025",
-    title: "Web Developer",
-    org: "Finspark (via OFFSCRIPT)",
-    location: "UK client · Remote",
-    desc: "Designed and shipped a multi-page Next.js site for a UK accounting firm.",
-  },
-  {
-    badge: "Internship",
-    date: "Your real dates",
-    title: "Software Intern",
-    org: "SPS",
-    location: "",
-    desc: "Built an internal business management system with PHP + MySQL used by real people.",
-  },
-  {
-    badge: "Education",
-    date: "2022 – 2026",
-    title: "BSCS",
-    org: "SZABIST Islamabad",
-    location: "",
-    desc: "Bachelor of Science in Computer Science.",
-  },
-];
+
 
 export default function ExperienceTimeline() {
   return (
@@ -126,24 +93,21 @@ export default function ExperienceTimeline() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.12 }}
-              className={`flex md:flex-col gap-5 md:gap-6 ${
-                isLow ? "md:mt-16" : "md:mt-0"
-              }`}
+              className={`flex md:flex-col gap-5 md:gap-6 ${isLow ? "md:mt-16" : "md:mt-0"
+                }`}
             >
               {/* THE DOT */}
               <div
-                className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 ${
-                  item.isCurrent
-                    ? "bg-zinc-900 border-zinc-900 dark:bg-zinc-100 dark:border-zinc-100"
-                    : "bg-stone-100 border-zinc-400 dark:bg-zinc-950 dark:border-zinc-600"
-                }`}
+                className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 ${item.isCurrent
+                  ? "bg-zinc-900 border-zinc-900 dark:bg-zinc-100 dark:border-zinc-100"
+                  : "bg-stone-100 border-zinc-400 dark:bg-zinc-950 dark:border-zinc-600"
+                  }`}
               >
                 <span
-                  className={`w-2 h-2 rounded-full ${
-                    item.isCurrent
-                      ? "bg-white dark:bg-zinc-900"
-                      : "bg-zinc-900 dark:bg-zinc-100"
-                  }`}
+                  className={`w-2 h-2 rounded-full ${item.isCurrent
+                    ? "bg-white dark:bg-zinc-900"
+                    : "bg-zinc-900 dark:bg-zinc-100"
+                    }`}
                 />
               </div>
 

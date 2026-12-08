@@ -14,6 +14,7 @@ export default function RollingTextButton({
   btn_text,
   className = "",
   onClick,
+  href = "/",
 }) {
   const Icon = typeof icon === "string" ? ICONS[icon] : icon;
   return (
@@ -24,6 +25,7 @@ export default function RollingTextButton({
       whileHover="hover"
       whileTap={{ scale: 0.92 }}
       className={`relative overflow-hidden inline-flex items-center justify-center cursor-pointer ${className}`}
+      href={href}
     >
       {/* Layer 1: Slides up and out */}
       <motion.span

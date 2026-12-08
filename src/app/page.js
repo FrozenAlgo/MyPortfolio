@@ -7,8 +7,9 @@ import FolderPocket from "@/components/ui/FolderPocket";
 import ContactForm from "@/components/ui/Form";
 import RollingIcon from "@/components/ui/RollingIcon";
 import RollingTextButton from "@/components/ui/RollingTextButton";
+import { TECH_STACK } from "@/data/data";
 import { FOLDER_PROJECTS } from "@/data/projectsList";
-import { TECH_STACK } from "@/data/techStack";
+// import { TECH_STACK } from "@/data/techStack";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, LucideEllipsis, X } from "lucide-react";
 import Image from "next/image";
@@ -50,7 +51,7 @@ export default function Home() {
             <span className="font-bold text-3xl sm:text-5xl">@2026</span>
             <span>
               {"{{ "}
-              /AI &amp; FULL-STACK DEVELOPMENT
+              FULL-STACK DEVELOPMENT &amp; GROWING IN AI
               <span className="ms-1 inline-block h-2.5 border-l-2 border-current animate-ping" />
               {" }}"}
             </span>
@@ -98,6 +99,7 @@ export default function Home() {
               icon="ArrowDown"
               className="shadow-md stroke-3 bg-white dark:bg-black text-black dark:text-white py-2 px-3 rounded-lg hover:bg-white hover:text-black"
               btn_text="Show me the work"
+              href="#projects"
             />
           </div>
         </section>

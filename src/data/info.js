@@ -1,3 +1,5 @@
+import { GithubIcon, LinkedinIcon } from "./Icons";
+
 export const siteStatus = {
   isUnderConstruction: true, // Flip to false when your new features are ready
   message: "Building v2 — new AI features dropping soon",
@@ -27,17 +29,15 @@ export const SITE_INFO = {
     {
       id: "linkedin",
       label: "LinkedIn",
-      href: "https://linkedin.com/in/your-username",
+      href: "www.linkedin.com/in/arhamsheikh5661",
+      icon: LinkedinIcon,
     },
     {
       id: "github",
       label: "GitHub",
       href: "https://github.com/FrozenAlgo",
+      icon: GithubIcon,
     },
-    {
-      id: "instagram",
-      label: "Instagram",
-      href: "https://instagram.com/your-username",
-    },
+
   ],
 };

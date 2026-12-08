@@ -1,0 +1,82 @@
+export const TECH_STACK = [
+    {
+        title: "Languages & Frameworks",
+        subtitle: "Where most of the actual work happens",
+        skills: [
+            { name: "React" },
+            { name: "Next.js", highlighted: true },
+            { name: "PHP" },
+            { name: "Tailwind CSS", highlighted: true },
+            { name: "JavaScript" },
+            { name: "MySQL", highlighted: true },
+            { name: "More Coming Soon...." },
+        ],
+    },
+    {
+        title: "Tools & Workflow",
+        subtitle: "The boring but necessary stuff",
+        skills: [
+            { name: "Git & GitHub", highlighted: true },
+            { name: "VS Code" },
+            { name: "Vercel", highlighted: true },
+            { name: "Framer Motion" },
+            { name: "REST APIs", highlighted: true },
+            { name: "More Coming Soon...." },
+        ],
+    },
+    {
+        title: "Currently Exploring",
+        subtitle: "Things I'm learning without claiming mastery",
+        skills: [
+            { name: "Python", highlighted: true },
+            { name: "AI Tooling" },
+            { name: "Node.js", highlighted: true },
+            { name: "Backend Depth" },
+            { name: "System Design", highlighted: true },
+            { name: "More Coming Soon...." },
+        ],
+    },
+];
+export const EXPERIENCE = [
+    {
+        badge: "Current",
+        date: "2025 – Present",
+        title: "Co-Founder",
+        org: "OFFSCRIPT",
+        location: "Islamabad",
+        desc: "Building client websites and learning the messy side of running a small agency.",
+        isCurrent: true,
+    },
+    {
+        badge: "Client work",
+        date: "2026",
+        title: "Web Developer",
+        org: "Finspark (via OFFSCRIPT)",
+        location: "UK client · Remote",
+        desc: "Designed and shipped a multi-page Next.js site for a UK accounting firm.",
+    },
+    {
+        badge: "Internship",
+        date: "July 2025 - Sep 2025",
+        title: "Software Intern",
+        org: "SPS",
+        location: "",
+        desc: "Built an internal business management system with PHP + MySQL used by real people.",
+    },
+    {
+        badge: "Education",
+        date: "2022 – 2026",
+        title: "BSCS",
+        org: "SZABIST Islamabad",
+        location: "",
+        desc: "Bachelor of Science in Computer Science.",
+    },
+    {
+        badge: "Internship",
+        date: "July 2025 - Aug 2025",
+        title: "Machine Learning Intern",
+        org: "Rhombix Technologies",
+        location: "Remote",
+        desc: "Completed an introductory Machine Learning internship with practical work in Python and foundational ML concepts.",
+    },
+];
