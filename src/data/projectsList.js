@@ -1,9 +1,16 @@
 export const FOLDER_PROJECTS = [
   {
     slug: "finspark",
+    featured: true,
     title: "Finspark",
     subtitle: "UK accounting firm website · Client work",
     ctaLabel: "View project",
+    cardTheme: {
+      gradient: "from-emerald-900 via-teal-800 to-zinc-950",
+      accent: "text-emerald-300",
+      tag: "FINTECH · CLIENT",
+      displayStyle: "editorial",
+    },
     docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
     summary:
       "Multi-page corporate website built for a UK accounting firm, focused on clear service breakdowns, regulatory trust, and frictionless client inquiries.",
@@ -23,9 +30,16 @@ export const FOLDER_PROJECTS = [
   },
   {
     slug: "sps-business-system",
+    featured: true,
     title: "SPS Business System",
     subtitle: "PHP + MySQL internal tool · Internship",
     ctaLabel: "View project",
+    cardTheme: {
+      gradient: "from-indigo-950 via-blue-900 to-slate-900",
+      accent: "text-sky-300",
+      tag: "INTERNAL ERP · SQL",
+      displayStyle: "mono",
+    },
     docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
     summary:
       "Production internal business management web application built during my internship to handle daily operational records, inventory tracking, and staff workflows.",
@@ -45,9 +59,16 @@ export const FOLDER_PROJECTS = [
   },
   {
     slug: "offscript",
+    featured: true,
     title: "OFFSCRIPT",
     subtitle: "Agency site & client delivery",
-    ctaLabel: "View project",
+    ctaLabel: "View study",
+    cardTheme: {
+      gradient: "from-amber-700 via-orange-800 to-stone-950",
+      accent: "text-amber-200",
+      tag: "AGENCY · CO-FOUNDER",
+      displayStyle: "display",
+    },
     docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
     summary:
       "Co-founded digital marketing and web development agency platform — combining our public agency presence with repeatable client delivery workflows.",
@@ -67,9 +88,16 @@ export const FOLDER_PROJECTS = [
   },
   {
     slug: "more-cooking",
+    featured: true,
     title: "More Cooking",
     subtitle: "AI & full-stack experiments in the oven",
     ctaLabel: "Coming soon",
+    cardTheme: {
+      gradient: "from-rose-900 via-fuchsia-950 to-zinc-950",
+      accent: "text-rose-300",
+      tag: "R&D · AI LAB",
+      displayStyle: "mono",
+    },
     docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
     summary:
       "Ongoing sandbox of AI tooling prototypes, interactive UI experiments, and full-stack side builds currently in active development.",
@@ -84,6 +112,62 @@ export const FOLDER_PROJECTS = [
     links: {
       live: null,
       source: "https://github.com/FrozenAlgo",
+    },
+  },
+  {
+    slug: "rag-doc-pilot",
+    featured: false,
+    title: "DocPilot RAG",
+    subtitle: "Semantic knowledge retrieval · AI build",
+    ctaLabel: "View project",
+    cardTheme: {
+      gradient: "from-violet-950 via-purple-900 to-neutral-950",
+      accent: "text-violet-300",
+      tag: "AI · VECTOR SEARCH",
+      displayStyle: "editorial",
+    },
+    docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
+    summary:
+      "Context-aware document Q&A engine that chunks technical PDFs and markdown specs into vector embeddings with cited inline answers.",
+    description:
+      "Built to eliminate hallucinated answers over private technical documentation by pairing semantic chunk retrieval with strict source citations and streaming responses.",
+    stack: ["Python", "Next.js", "Embeddings", "Tailwind CSS"],
+    highlight: "Sub-second semantic retrieval across multi-file workspaces",
+    bullets: [
+      "Retrieval Pipeline: Recursive semantic text splitting with overlap preservation for accurate context windows.",
+      "Grounded Output: Every generated response links back to exact source paragraphs.",
+    ],
+    links: {
+      live: null,
+      source: "https://github.com/FrozenAlgo",
+    },
+  },
+  {
+    slug: "pulse-commerce-ui",
+    featured: false,
+    title: "Pulse Storefront",
+    subtitle: "High-speed headless storefront · Client concept",
+    ctaLabel: "View project",
+    cardTheme: {
+      gradient: "from-cyan-900 via-slate-900 to-zinc-950",
+      accent: "text-cyan-300",
+      tag: "E-COMMERCE · MOTION",
+      displayStyle: "display",
+    },
+    docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
+    summary:
+      "Conversion-focused headless storefront prototype engineered with optimistic cart state, instant filtering, and tactile micro-interactions.",
+    description:
+      "Designed for direct-to-consumer brands needing sub-100ms page transitions, fluid product galleries, and frictionless mobile checkout flows.",
+    stack: ["Next.js", "React", "Framer Motion", "Tailwind CSS"],
+    highlight: "99+ Lighthouse performance with fluid layout transitions",
+    bullets: [
+      "Zero-Latency UX: Optimistic drawer cart updates and instant client-side facet filtering.",
+      "Responsive Motion: Hardware-accelerated Framer Motion transitions tuned for mobile touch.",
+    ],
+    links: {
+      live: null,
+      source: null,
     },
   },
 ];

@@ -11,8 +11,9 @@ import { TECH_STACK } from "@/data/data";
 import { FOLDER_PROJECTS } from "@/data/projectsList";
 // import { TECH_STACK } from "@/data/techStack";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bot, LucideEllipsis, X } from "lucide-react";
+import { ArrowUpRight, Bot, LucideEllipsis, X } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 
@@ -254,13 +255,23 @@ export default function Home() {
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {FOLDER_PROJECTS.map((project) => (
+          {FOLDER_PROJECTS.filter((project) => project.featured).map((project) => (
             <FolderPocket
               key={project.slug}
               project={project}
               onSelect={() => handleSelectedProject(project)}
             />
           ))}
+          <Link className="flex items-center gap-2" href="/projects">
+            <span className="font-bitcount text-2xl hover:invert-[.3] hover:underline">
+              Explore More
+            </span>
+            <RollingIcon
+              icon={ArrowUpRight}
+              className="bg-black text-white dark:invert transition duration-300 ease-in-out hover:invert-[.2] dark:hover:invert-[.8] p-3 rounded-2xl"
+              href="/projects"
+            />
+          </Link>
         </div>
       </section>
 

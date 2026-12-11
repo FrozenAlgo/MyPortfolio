@@ -21,7 +21,6 @@ export const TECH_STACK = [
             { name: "Vercel", highlighted: true },
             { name: "Framer Motion" },
             { name: "REST APIs", highlighted: true },
-            { name: "Vercel" },
             { name: "Linux basics" },
         ],
     },
@@ -62,10 +61,10 @@ export const EXPERIENCE = [
     {
         badge: "Learning",
         date: "Ongoing",
-        title: "AI Bootcamp Trainee",
-        org: "PSEB",
+        title: "AI Engineering Bootcamp",
+        org: "PSEB × Atomcamp",
         // location: "Remote",
-        desc: "Full-time AI bootcamp. Completed Python, web scraping, and core ML algorithms. Next up: deep learning and applied AI. Building projects as modules unlock.",
+        desc: "Full-time AI Engineering track (Python, ML, deep learning, GenAI/LLMs, RAG, agents, AI backends). Completed foundations: Python, web scraping, and core ML algorithms. Next: deep learning, then applied GenAI as the cohort advances.",
     },
     {
         badge: "Internship",

@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, GitBranch, Globe } from "lucide-react";
 import { FOLDER_PROJECTS } from "@/data/projectsList";
+import RollingTextButton from "@/components/ui/RollingTextButton";
 
 export function generateStaticParams() {
   return FOLDER_PROJECTS.map((project) => ({
@@ -13,11 +13,19 @@ export function generateStaticParams() {
 
 async function ProjectContent({ params }) {
   const { slug } = await params;
-  const project = FOLDER_PROJECTS.find((item) => item.slug === slug);
+  const currentIndex = FOLDER_PROJECTS.findIndex((item) => item.slug === slug);
 
-  if (!project) {
+  if (currentIndex === -1) {
     notFound();
   }
+
+  const project = FOLDER_PROJECTS[currentIndex];
+  const prevProject =
+    currentIndex > 0 ? FOLDER_PROJECTS[currentIndex - 1] : null;
+  const nextProject =
+    currentIndex < FOLDER_PROJECTS.length - 1
+      ? FOLDER_PROJECTS[currentIndex + 1]
+      : null;
 
   const [thumbnail, ...galleryImages] = project.docs || [];
 
@@ -36,7 +44,7 @@ async function ProjectContent({ params }) {
           {project.summary || project.description}
         </p>
 
-        {/* Tech Stack + Live/Source Buttons */}
+        {/* Tech Stack + Live/Source RollingTextButtons */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-2">
           {project.stack?.length > 0 && (
             <p className="text-xs sm:text-sm font-sanscode opacity-65">
@@ -44,17 +52,18 @@ async function ProjectContent({ params }) {
             </p>
           )}
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             {project.links?.live && (
               <a
                 href={project.links.live}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-sm font-medium hover:opacity-90 transition-opacity"
               >
-                <Globe className="w-4 h-4" />
-                <span>Live app</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <RollingTextButton
+                  icon="ArrowUpRight"
+                  btn_text="Live app"
+                  className="px-4 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-sm font-medium shadow-sm"
+                />
               </a>
             )}
 
@@ -63,11 +72,12 @@ async function ProjectContent({ params }) {
                 href={project.links.source}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 text-sm font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
               >
-                <GitBranch className="w-4 h-4" />
-                <span>Source code</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <RollingTextButton
+                  icon="ArrowUpRight"
+                  btn_text="Source code"
+                  className="px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-sm font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+                />
               </a>
             )}
           </div>
@@ -103,7 +113,7 @@ async function ProjectContent({ params }) {
 
         <div className="md:col-span-8 space-y-5 text-sm sm:text-base opacity-85 leading-relaxed">
           <h2 className="text-xs font-sanscode uppercase tracking-widest opacity-55">
-            Overview & Architecture
+            Overview &amp; Architecture
           </h2>
           <p>{project.description}</p>
 
@@ -123,7 +133,7 @@ async function ProjectContent({ params }) {
       {galleryImages.length > 0 && (
         <section className="space-y-6 pt-6 border-t border-zinc-300/80 dark:border-zinc-800">
           <h2 className="text-xs font-sanscode uppercase tracking-widest opacity-55">
-            Screens & Visuals
+            Screens &amp; Visuals
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -144,22 +154,54 @@ async function ProjectContent({ params }) {
           </div>
         </section>
       )}
+
+      {/* Previous / Next Case Study Footer Navigation */}
+      <nav
+        aria-label="Project pagination"
+        className="flex items-center justify-between gap-4 pt-8 border-t border-zinc-300/80 dark:border-zinc-800"
+      >
+        <div>
+          {prevProject && (
+            <Link href={`/projects/${prevProject.slug}`}>
+              <RollingTextButton
+                icon="ArrowLeft"
+                iconLeft
+                btn_text={prevProject.title}
+                className="px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-800 text-xs sm:text-sm font-medium"
+              />
+            </Link>
+          )}
+        </div>
+
+        <div>
+          {nextProject && (
+            <Link href={`/projects/${nextProject.slug}`}>
+              <RollingTextButton
+                icon="ArrowRight"
+                btn_text={nextProject.title}
+                className="px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-800 text-xs sm:text-sm font-medium"
+              />
+            </Link>
+          )}
+        </div>
+      </nav>
     </div>
   );
 }
 
 export default function ProjectCaseStudyPage({ params }) {
   return (
-    <main className="min-h-screen px-6 sm:px-16 lg:px-24 py-14 sm:py-20">
+    <main className="min-h-screen px-6 sm:px-16 lg:px-24 pt-28 pb-20">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Static Top Navigation Shell (renders instantly) */}
         <div className="flex items-center justify-between">
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 text-sm font-sanscode opacity-65 hover:opacity-100 transition-opacity"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to selected work</span>
+          <Link href="/projects">
+            <RollingTextButton
+              icon="ArrowLeft"
+              iconLeft
+              btn_text="All Works"
+              className="px-3.5 py-2 rounded-xl border border-zinc-300/80 dark:border-zinc-800 text-xs font-sanscode"
+            />
           </Link>
 
           <span className="text-xs font-sanscode uppercase tracking-widest opacity-50">
