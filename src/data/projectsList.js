@@ -1,3 +1,5 @@
+// src/data/projectsList.js
+
 export const FOLDER_PROJECTS = [
   {
     slug: "finspark",
@@ -8,24 +10,53 @@ export const FOLDER_PROJECTS = [
     cardTheme: {
       gradient: "from-emerald-900 via-teal-800 to-zinc-950",
       accent: "text-emerald-300",
-      tag: "FINTECH · CLIENT",
+      tag: "CLIENT · NEXT.JS",
       displayStyle: "editorial",
     },
     docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
     summary:
-      "Multi-page corporate website built for a UK accounting firm, focused on clear service breakdowns, regulatory trust, and frictionless client inquiries.",
+      "Multi-page website for a UK accounting firm — services, trust signals, and a clear path for new client inquiries.",
     description:
-      "Designed and shipped end-to-end with Next.js App Router and Tailwind CSS through OFFSCRIPT. Structured around fast-loading service pages, mobile-first responsiveness, and clear lead-capture flows tailored for UK small-business clients.",
+      "Shipped end-to-end with Next.js App Router and Tailwind through OFFSCRIPT. Mobile-first layouts, structured service pages, and a working contact form for a real UK client on a custom domain.",
     stack: ["Next.js", "Tailwind CSS", "Framer Motion", "Vercel"],
-    highlight: "First paid international client project delivered via OFFSCRIPT",
+    highlight: "First paid international client site — live in production",
     bullets: [
-      "Architecture: Server-rendered Next.js App Router routes for fast load times and clean SEO metadata.",
-      "Design & UX: Custom responsive layouts balancing financial credibility with modern visual hierarchy.",
-      "Deployment: Continuous production deployment and domain configuration on Vercel.",
+      "App Router pages: Home, About, Services, Contact, Testimonials.",
+      "Contact form wired to client email; deployed on Vercel with custom domain.",
+      "Built for credibility: clear hierarchy, fast load, mobile-first layout.",
     ],
     links: {
       live: "https://finsparkaccounting.co.uk",
-      source: null,
+      source: null, // private repo — fine to leave null
+    },
+  },
+  {
+    slug: "accident-alert-iot",
+    featured: true,
+    title: "Accident Alert IoT System",
+    subtitle: "Final year project · Hardware + Flutter app",
+    ctaLabel: "View project",
+    cardTheme: {
+      gradient: "from-rose-950 via-red-900 to-zinc-950",
+      accent: "text-rose-300",
+      tag: "FYP · IOT",
+      displayStyle: "editorial",
+    },
+    docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
+    summary:
+      "Vehicle collision detection that alerts emergency contacts with live GPS — ESP32 hardware, Flutter app, and Firebase.",
+    description:
+      "Team final-year project at SZABIST. Hardware detects impact (IMU / vibration), captures GPS, and notifies contacts over GSM (SMS / call). Flutter app handles contacts, dashboard, map pin, alert history, and manual SOS. Firebase syncs sensor and user data.",
+    stack: ["Flutter", "Firebase", "ESP32", "GPS", "GSM", "Arduino"],
+    highlight: "End-to-end IoT: detect → locate → alert",
+    bullets: [
+      "Hardware: ESP32 + IMU/vibration sensing, GPS fix, GSM alert path.",
+      "App: Flutter — auth, emergency contacts, live map, alert history, SOS.",
+      "Cloud: Firebase for sync and notifications.",
+    ],
+    links: {
+      live: null,
+      source: "https://github.com/FrozenAlgo/alerts",
     },
   },
   {
@@ -37,137 +68,137 @@ export const FOLDER_PROJECTS = [
     cardTheme: {
       gradient: "from-indigo-950 via-blue-900 to-slate-900",
       accent: "text-sky-300",
-      tag: "INTERNAL ERP · SQL",
+      tag: "INTERNSHIP · PHP",
       displayStyle: "mono",
     },
     docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
     summary:
-      "Production internal business management web application built during my internship to handle daily operational records, inventory tracking, and staff workflows.",
+      "Internal business web app built during internship for operational records and day-to-day workflows.",
     description:
-      "Engineered from scratch using core PHP and relational MySQL schemas in a live business environment. Replaced manual spreadsheet tracking with structured CRUD operations, role-based access views, and instant record filtering.",
+      "Core PHP + MySQL system used in a live business environment at Software Productivity Strategist. Replaced spreadsheet-style tracking with structured CRUD, filtering, and practical staff workflows.",
     stack: ["PHP", "MySQL", "JavaScript", "HTML / CSS"],
-    highlight: "Deployed in a live business environment with real daily users",
+    highlight: "Used by real people in a live business environment",
     bullets: [
-      "Database Design: Normalized MySQL tables with indexed queries for fast record lookups and reporting.",
-      "Workflow Automation: Streamlined repetitive data entry and validation across internal staff accounts.",
-      "Reliability: Built defensive server-side validation and clean error handling for non-technical operators.",
+      "Relational MySQL schema and CRUD for operational data.",
+      "Built for real internal use, not a classroom-only demo.",
+      "Internship delivery at SPS.",
     ],
     links: {
       live: null,
-      source: null,
+      source: "https://github.com/FrozenAlgo/sps-demo",
     },
   },
   {
-    slug: "offscript",
-    featured: true,
-    title: "OFFSCRIPT",
-    subtitle: "Agency site & client delivery",
-    ctaLabel: "View study",
-    cardTheme: {
-      gradient: "from-amber-700 via-orange-800 to-stone-950",
-      accent: "text-amber-200",
-      tag: "AGENCY · CO-FOUNDER",
-      displayStyle: "display",
-    },
-    docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
-    summary:
-      "Co-founded digital marketing and web development agency platform — combining our public agency presence with repeatable client delivery workflows.",
-    description:
-      "Built as the digital home for OFFSCRIPT Marketing Agency in Islamabad, alongside reusable starter templates and component systems used to ship client websites quickly without sacrificing custom motion or polish.",
-    stack: ["Next.js", "React", "Tailwind CSS", "Framer Motion"],
-    highlight: "Co-founder · Shipping real client websites end-to-end",
-    bullets: [
-      "Client Delivery: Reusable Next.js + Tailwind architecture that cuts new client site turnaround time.",
-      "Brand & Motion: Custom micro-interactions and responsive typography built for high conversion.",
-      "End-to-End Ownership: Handled everything from discovery and UI implementation to hosting handoff.",
-    ],
-    links: {
-      live: null,
-      source: null,
-    },
-  },
-  {
-    slug: "more-cooking",
-    featured: true,
-    title: "More Cooking",
-    subtitle: "AI & full-stack experiments in the oven",
-    ctaLabel: "Coming soon",
-    cardTheme: {
-      gradient: "from-rose-900 via-fuchsia-950 to-zinc-950",
-      accent: "text-rose-300",
-      tag: "R&D · AI LAB",
-      displayStyle: "mono",
-    },
-    docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
-    summary:
-      "Ongoing sandbox of AI tooling prototypes, interactive UI experiments, and full-stack side builds currently in active development.",
-    description:
-      "A rotating lab where I test new tools before putting them into client work — including RAG document pipelines, interactive CLI components, and physics-driven web experiments.",
-    stack: ["Next.js", "Python", "AI Tooling", "REST APIs"],
-    highlight: "Active R&D · New builds added as soon as they ship",
-    bullets: [
-      "AI Exploration: Prototyping lightweight retrieval workflows and tool-calling assistants.",
-      "Interactive UI: Experimenting with scroll-linked 3D transforms and spring-physics micro-interactions.",
-    ],
-    links: {
-      live: null,
-      source: "https://github.com/FrozenAlgo",
-    },
-  },
-  {
-    slug: "rag-doc-pilot",
+    slug: "country-insights",
     featured: false,
-    title: "DocPilot RAG",
-    subtitle: "Semantic knowledge retrieval · AI build",
+    title: "CountryInsights",
+    subtitle: "Country search & details · Personal build",
     ctaLabel: "View project",
     cardTheme: {
-      gradient: "from-violet-950 via-purple-900 to-neutral-950",
-      accent: "text-violet-300",
-      tag: "AI · VECTOR SEARCH",
+      gradient: "from-sky-950 via-blue-900 to-zinc-950",
+      accent: "text-sky-300",
+      tag: "WEB · API",
       displayStyle: "editorial",
     },
     docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
     summary:
-      "Context-aware document Q&A engine that chunks technical PDFs and markdown specs into vector embeddings with cited inline answers.",
+      "Search any country and get structured details in a clean, readable UI.",
     description:
-      "Built to eliminate hallucinated answers over private technical documentation by pairing semantic chunk retrieval with strict source citations and streaming responses.",
-    stack: ["Python", "Next.js", "Embeddings", "Tailwind CSS"],
-    highlight: "Sub-second semantic retrieval across multi-file workspaces",
+      "JavaScript app that fetches and displays country information on search — flags, region, and key facts in a simple interface. Built to practice API consumption and clean front-end presentation.",
+    stack: ["JavaScript", "HTML / CSS", "REST APIs"],
+    highlight: "Fast country lookup with clean detail cards",
     bullets: [
-      "Retrieval Pipeline: Recursive semantic text splitting with overlap preservation for accurate context windows.",
-      "Grounded Output: Every generated response links back to exact source paragraphs.",
+      "Search-driven UI that loads country details on demand.",
+      "Focus on readable layout and practical API integration.",
     ],
     links: {
       live: null,
-      source: "https://github.com/FrozenAlgo",
+      source: "https://github.com/FrozenAlgo/CountryInsights",
     },
   },
   {
-    slug: "pulse-commerce-ui",
+    slug: "flip-card-game",
     featured: false,
-    title: "Pulse Storefront",
-    subtitle: "High-speed headless storefront · Client concept",
+    title: "Flip Card Game",
+    subtitle: "Memory game with timer · Interactive UI",
     ctaLabel: "View project",
     cardTheme: {
-      gradient: "from-cyan-900 via-slate-900 to-zinc-950",
-      accent: "text-cyan-300",
-      tag: "E-COMMERCE · MOTION",
+      gradient: "from-violet-950 via-purple-900 to-zinc-950",
+      accent: "text-violet-300",
+      tag: "GAME · UI",
       displayStyle: "display",
     },
     docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
     summary:
-      "Conversion-focused headless storefront prototype engineered with optimistic cart state, instant filtering, and tactile micro-interactions.",
+      "Interactive memory card game with flip animations and a timer — small but polished UI practice.",
     description:
-      "Designed for direct-to-consumer brands needing sub-100ms page transitions, fluid product galleries, and frictionless mobile checkout flows.",
-    stack: ["Next.js", "React", "Framer Motion", "Tailwind CSS"],
-    highlight: "99+ Lighthouse performance with fluid layout transitions",
+      "Match pairs under time pressure. Built as a front-end exercise in state, animation, and game feel. Fits the playground tone of this portfolio.",
+    stack: ["JavaScript", "HTML / CSS"],
+    highlight: "Timer + flip animations in a tight interactive loop",
     bullets: [
-      "Zero-Latency UX: Optimistic drawer cart updates and instant client-side facet filtering.",
-      "Responsive Motion: Hardware-accelerated Framer Motion transitions tuned for mobile touch.",
+      "Card flip interactions and match logic.",
+      "Timer-driven rounds for replay value.",
     ],
     links: {
       live: null,
-      source: null,
+      source: "https://github.com/FrozenAlgo/Flip-Card-Game",
+    },
+  },
+  {
+    slug: "movie-recommendation",
+    featured: false,
+    title: "Movie Recommendation",
+    subtitle: "Popular & latest movies browser · Personal build",
+    ctaLabel: "View project",
+    cardTheme: {
+      gradient: "from-orange-950 via-amber-900 to-zinc-950",
+      accent: "text-amber-300",
+      tag: "WEB · API",
+      displayStyle: "editorial",
+    },
+    docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
+    summary:
+      "Browse latest and popular movies in a simple recommendation-style interface.",
+    description:
+      "JavaScript front end that surfaces popular and recent titles. Practice project for API-driven lists, cards, and browsing UX.",
+    stack: ["JavaScript", "HTML / CSS", "REST APIs"],
+    highlight: "API-driven movie browsing UI",
+    bullets: [
+      "Lists for popular and latest titles.",
+      "Card-based layout focused on quick scanning.",
+    ],
+    links: {
+      live: null,
+      source: "https://github.com/FrozenAlgo/MovieRecomendation",
+    },
+  },
+  {
+    slug: "lab",
+    featured: false,
+    title: "Lab",
+    subtitle: "Bootcamp builds & experiments · In progress",
+    ctaLabel: "In progress",
+    cardTheme: {
+      gradient: "from-zinc-800 via-neutral-900 to-black",
+      accent: "text-zinc-300",
+      tag: "LEARNING · PUBLIC",
+      displayStyle: "mono",
+    },
+    docs: ["/images/img1.jpg", "/images/img1.jpg", "/images/img1.jpg"],
+    summary:
+      "Public learning log for PSEB × atomcamp work and small experiments — only real pieces get listed.",
+    description:
+      "Not a finished product page. Holds bootcamp notebooks, scraping/ML practice, and small web experiments as they exist. Deeper GenAI / RAG work gets added when the course and repos actually have something to show.",
+    stack: ["Python", "Jupyter", "ML", "Next.js"],
+    highlight: "Learning in public — no vaporware case studies",
+    bullets: [
+      "Current focus: Python, web scraping, classical ML algorithms.",
+      "Repos: AI_Bootcamp and related task repos on GitHub.",
+      "Next in course: deep learning, then GenAI / applied AI modules.",
+    ],
+    links: {
+      live: null,
+      source: "https://github.com/FrozenAlgo/AI_Bootcamp",
     },
   },
 ];
